@@ -147,6 +147,31 @@
 
 ---
 
+## GSEA Results
+| Cluster | Top Term | NES | p-value | Significance |
+|---|---|---|---|---|
+| Cluster 1 | structural molecule activity | -1.311 | 0.098 | trend |
+| Cluster 2 | plasma membrane | 1.001 | 0.522 | not significant |
+| Cluster 3 | endoplasmic reticulum | -1.560 | 0.097 | trend |
+| Cluster 4 | cytosol | -1.358 | 0.116 | not significant |
+| Cluster 5 | nucleus | 0.962 | 0.619 | not significant |
+
+## Note on GSEA Results
+Limited significance due to small dataset (200 transcripts).
+GSEA works best with 500+ genes.
+Results show biological trends.
+
+## GSEA Visualizations
+
+### 10b. GSEA NES Scores
+![NES](results/gsea/gsea_nes_scores.png)
+
+### 10c. GSEA p-value Heatmap
+![Heatmap](results/gsea/gsea_pvalue_heatmap.png)
+
+### 10d. GSEA Summary
+![Summary](results/gsea/gsea_summary.png)
+
 # Task 5 - GTEx Co-expression Analysis
 
 ## Data Source
