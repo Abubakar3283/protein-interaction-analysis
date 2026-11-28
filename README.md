@@ -222,6 +222,9 @@ Results show biological trends.
 ### 16. Correlation Heatmap (Clustered)
 ![Correlation](results/coexpression_heatmap_FIXED.png)
 
+### 17. Clustered Expression Heatmap
+![ClusteredExpr](results/gtex_expression_clustered.png)
+
 ---
 
 # Key Files
