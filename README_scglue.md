@@ -176,26 +176,6 @@ Blood cells (T_cell, B_cell, NK_cell)
 → cluster near each other!
 ```
 
----
-
-## 🔗 Connection to Real Project
-
-```
-This practice pipeline → Real Cao-2020 on lab server
-                      → Input to scGLUE tool
-                      → Input to HGT model
-
-scGLUE connects:
-RNA data (Cao-2020) + ATAC data (Domcke-2020)
-Using graph neural network!
-
-HGT model (professor's research):
-Uses same single cell data
-To predict TF → Gene regulation!
-```
-
----
-
 ## 📁 Key Files
 | File | Description |
 |---|---|
