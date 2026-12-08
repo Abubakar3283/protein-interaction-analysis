@@ -1,6 +1,6 @@
-# Task 6 — Single Cell Analysis (Scanpy + AnnData)
+# Task 6 — Single Cell Analysis
 
-> Understand NGS technology, h5ad format, and run single cell analysis on real PBMC data
+> Understand NGS technology, h5ad format, and analyze real PBMC data
 
 ---
 
@@ -10,26 +10,20 @@
 ```
 DNA/RNA → cut into small pieces (150 letters each)
        → millions read simultaneously by machine
-       → colored light flashes for each letter:
-          A=green, T=red, G=blue, C=yellow
-       → computer converts colors to sequence
-Result: millions of short DNA/RNA reads (FASTQ file)
+       → A=green, T=red, G=blue, C=yellow light
+Result: millions of short reads (FASTQ file)
 ```
 
 ### 10X Genomics Single Cell Technology
 ```
-Problem: Normal sequencing mixes all cells together
-         Cannot tell which RNA came from which cell!
+Problem: Normal sequencing mixes all cells!
+         Cannot tell which RNA = which cell!
 
 Solution: 10X uses tiny oil DROPLETS
-Each droplet contains:
-→ ONE cell
-→ ONE bead with unique BARCODE (ID label)
-
-Cell breaks open inside droplet
-RNA sticks to barcode
-Illumina reads all RNA
-Computer uses barcodes to separate cells!
+→ ONE cell + ONE bead (unique barcode) per droplet
+→ Cell breaks open, RNA sticks to barcode
+→ Illumina reads all RNA
+→ Computer uses barcodes to separate cells!
 ```
 
 ### 10X Multiome (Your Data!)
@@ -38,7 +32,6 @@ Computer uses barcodes to separate cells!
 | Measures | RNA + ATAC in SAME cell |
 | RNA | Which genes are active |
 | ATAC | Which DNA regions are open |
-| Result | Complete picture of each cell |
 
 ### Complete Data Journey:
 ```
@@ -52,11 +45,7 @@ Human blood → 10X Multiome chip
 
 ---
 
-> Understand h5ad format and run single cell analysis on real PBMC data
-
----
-
-## 🧬 What is This Task?
+## 🧬 What is Single Cell Analysis?
 
 Single cell analysis measures gene activity in each cell individually.
 We used real human blood (PBMC) data from 10x Multiome platform.
@@ -106,7 +95,7 @@ adata.uns  = extra info (pca, neighbors, umap settings)
 |---|---|---|
 | Normalize | Make cells comparable | Each cell sums to 10,000 |
 | Log transform | Reduce extreme values | Stable values |
-| PCA | Reduce 2000 genes to 30 components | X_pca in obsm |
+| PCA | Reduce 2000 genes to 30 | X_pca in obsm |
 | Neighbors | Find similar cells | connectivities in obsp |
 | UMAP | Visualize in 2D | X_umap in obsm |
 
@@ -123,21 +112,19 @@ adata.uns  = extra info (pca, neighbors, umap settings)
 
 ---
 
-## 🔗 Connection to Real Project
-
-```
-This PBMC data → scGLUE tool
-scGLUE connects RNA + ATAC data
-Using graph neural network!
-
-Same approach as professor's HGT model!
-```
+## 💡 Key Findings
+- 19 distinct immune cell types identified
+- CD14 Monocytes most abundant (2,554 cells = 26%)
+- Only 17 HSPC stem cells (rare but make all blood cells!)
+- Good data quality (most cells low mitochondrial %)
+- Pipeline ready for scGLUE multi-omics analysis
 
 ---
 
-## 💡 Key Findings
-- 19 distinct immune cell types identified
-- CD14 Monocytes are most abundant (26%)
-- T cells form largest group overall
-- HSPC stem cells rare but important (17 cells)
-- Pipeline ready for scGLUE multi-omics analysis
+## 🔗 Connection to Real Project
+
+```
+This PBMC data → scGLUE (connects RNA + ATAC)
+             → HGT model (professor's research)
+             → Predict which TF regulates which gene!
+```
