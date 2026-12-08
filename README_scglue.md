@@ -1,198 +1,91 @@
 # Task 6 — Single Cell Analysis (Scanpy + AnnData)
 
-> **Goal:** Understand h5ad format and run single cell analysis pipeline
-> similar to Cao-2020 human fetal cell atlas dataset
+> Understand h5ad format and run single cell analysis on real PBMC data
 
 ---
 
-## 🧬 Background
+## 🧬 What is This Task?
 
-### What is Single Cell Analysis?
-Traditional biology measured average expression of thousands of cells together.
-Single cell analysis measures **each cell individually**!
+Single cell analysis measures gene activity in each cell individually.
+We used real human blood (PBMC) data from 10x Multiome platform.
 
-```
-Traditional:  [Cell1 + Cell2 + Cell3] → average signal
-Single cell:   Cell1 → signal1
-               Cell2 → signal2  (each cell separately!)
-               Cell3 → signal3
-```
+---
 
-### What is Cao-2020?
-| Parameter | Details |
+## 📊 Dataset
+
+| Parameter | Value |
 |---|---|
-| Paper | A human cell atlas of fetal gene expression |
-| Journal | Science (2020) |
-| Cells | ~4 million human fetal cells |
-| Organs | 15 different human organs |
-| Technology | sci-RNA-seq3 |
+| File | 10x-Multiome-Pbmc10k-RNA-Highly.h5ad |
+| Cells | 9,631 real human blood cells |
+| Genes | 2,000 highly variable genes |
+| Data type | RNA + ATAC (Multi-omics) |
+| Cell types | 19 immune cell types |
 
-### What is h5ad Format?
-```
-h5ad = HDF5 + AnnData file format
-Special file format designed for single cell data
-
-Structure:
-         Gene1  Gene2  Gene3  Gene4
-Cell1  [   5      0      3      1  ]  → Neuron, Brain
-Cell2  [   0      2      1      4  ]  → Hepatocyte, Liver
-Cell3  [   4      1      0      2  ]  → T_cell, Blood
-
-adata.X   = expression matrix (numbers above)
-adata.obs = cell information (Neuron, Brain etc)
-adata.var = gene information (gene names, IDs)
-adata.obsm = results (PCA, UMAP coordinates)
-```
-
-### What is AnnData?
-Python library to work with h5ad files
-Like pandas but specifically designed for single cell biology!
-
-### What is Scanpy?
-Analysis tool built on top of AnnData
-Performs complete single cell analysis pipeline
-
----
-
-## 📊 Practice Dataset
-
-Since Cao-2020 (19GB) is too large for local analysis,
-we created a practice dataset with same structure:
-
-| Parameter | Practice Dataset | Real Cao-2020 |
+### Cell Types Found:
+| Cell Type | Count | Function |
 |---|---|---|
-| Cells | 2,000 | 4,000,000 |
-| Genes | 1,000 | 20,000+ |
-| Cell types | 15 | 100+ |
-| Organs | 6 | 15 |
-| File size | 15.5 MB | 19 GB |
-| Analysis time | seconds | hours (needs server) |
-
-### Cell Types Included:
-| Organ | Cell Types |
-|---|---|
-| Brain | Neuron, Astrocyte, Microglia |
-| Liver | Hepatocyte, Cholangiocyte |
-| Heart | Cardiomyocyte, Smooth_muscle |
-| Blood | T_cell, B_cell, NK_cell, Macrophage, Endothelial, Erythrocyte |
-| Skin | Fibroblast |
-| Kidney | Epithelial |
+| CD14 Mono | 2,554 | Eat bacteria (most common!) |
+| CD4 Naive | 1,382 | Helper T cell (new) |
+| CD8 Naive | 1,354 | Killer T cell (new) |
+| CD4 TCM | 1,113 | Helper T cell (memory) |
+| NK | 403 | Natural killer cell |
+| Memory B | 298 | Remembers past infections |
+| HSPC | 17 | Stem cells (make all blood cells!) |
 
 ---
 
-## 🔬 Analysis Pipeline
+## 🔬 AnnData Structure (h5ad format)
 
 ```
-Raw Data (2000 cells x 1000 genes)
-         ↓
-Step 1: Normalize
-        Make each cell sum to 10,000
-        (fair comparison between cells)
-         ↓
-Step 2: Log Transform
-        Reduce extreme values
-         ↓
-Step 3: Select Variable Genes (top 200)
-        Keep only informative genes
-         ↓
-Step 4: PCA (30 components)
-        Reduce dimensions
-         ↓
-Step 5: Build Neighbor Graph
-        Find similar cells
-         ↓
-Step 6: UMAP
-        Visualize cells in 2D
-         ↓
-Step 7: Leiden Clustering
-        Group similar cells
-         ↓
-Result: 15 clusters found!
-        Each = exactly one cell type!
+adata.X    = expression matrix (9631 cells x 2000 genes)
+adata.obs  = cell info (cell_type, nCount_RNA, percent.mt)
+adata.var  = gene info (gene_name, gene_type, highly_variable)
+adata.obsm = analysis results (X_pca, X_umap)
+adata.obsp = cell connections (distances, connectivities)
+adata.varm = gene loadings (PCs)
+adata.uns  = extra info (pca, neighbors, umap settings)
 ```
-
-### Why Each Step?
-| Step | Why needed? |
-|---|---|
-| Normalize | Each cell has different total counts — not fair to compare directly |
-| Log transform | Gene expression ranges from 1 to 10000 — log makes it 0 to 4 |
-| Variable genes | Most genes dont change — keep only informative ones |
-| PCA | 1000 genes is too many dimensions — reduce to 30 |
-| Neighbors | Build graph of similar cells for clustering |
-| UMAP | Visualize 30D data in 2D — similar cells cluster together |
-| Leiden | Automatic grouping of similar cells into clusters |
 
 ---
 
-## 📈 Results
+## ⚙️ Analysis Pipeline
 
-| Metric | Value |
-|---|---|
-| Total cells analyzed | 2,000 |
-| Variable genes used | 200 |
-| PCA components | 30 |
-| Clusters found | 15 |
-| Clustering accuracy | 100% |
-
-### Cluster Mapping (Perfect Separation!):
-| Cluster | Cell Type | Count | Organ |
-|---|---|---|---|
-| 0 | Astrocyte | 134 | Brain |
-| 1 | Cholangiocyte | 134 | Liver |
-| 2 | Neuron | 134 | Brain |
-| 3 | Microglia | 134 | Brain |
-| 4 | Hepatocyte | 134 | Liver |
-| 5 | Endothelial | 133 | Blood |
-| 6 | Smooth_muscle | 133 | Heart |
-| 7 | Cardiomyocyte | 133 | Heart |
-| 8 | Fibroblast | 133 | Skin |
-| 9 | Epithelial | 133 | Kidney |
-| 10 | B_cell | 133 | Blood |
-| 11 | Erythrocyte | 133 | Blood |
-| 12 | NK_cell | 133 | Blood |
-| 13 | T_cell | 133 | Blood |
-| 14 | Macrophage | 133 | Blood |
+| Step | Purpose | Result |
+|---|---|---|
+| Normalize | Make cells comparable | Each cell sums to 10,000 |
+| Log transform | Reduce extreme values | Stable values |
+| PCA | Reduce 2000 genes to 30 components | X_pca in obsm |
+| Neighbors | Find similar cells | connectivities in obsp |
+| UMAP | Visualize in 2D | X_umap in obsm |
 
 ---
 
-## 🖼️ Visualizations
+## 📈 Visualization
 
-### UMAP Plot — Cell Types
-Each dot = one cell
-Each color = one cell type
-Same colors cluster together = similar gene expression!
+### UMAP — Cell Types and Quality Check
+![PBMC UMAP](results/pbmc/umap_pbmc.png)
 
-![UMAP](results/scglue/umap_cao2020.png)
+**Left:** Each color = one immune cell type
 
-**Reading the UMAP:**
-```
-Clusters far apart = very different cell types
-Clusters close together = similar cell types
-
-Example:
-Brain cells (Neuron, Astrocyte, Microglia)
-→ cluster near each other!
-Blood cells (T_cell, B_cell, NK_cell)
-→ cluster near each other!
-```
-
-## 📁 Key Files
-| File | Description |
-|---|---|
-| data/scglue/Cao-2020-practice.h5ad | Practice dataset (15.5 MB) |
-| results/scglue/umap_cao2020.png | UMAP visualization |
-
-## 🛠️ Scripts
-| Script | Purpose |
-|---|---|
-| create_practice_data.py | Creates h5ad practice dataset |
-| scanpy_analysis.py | Full Scanpy analysis pipeline |
+**Right:** Red = high mitochondrial % (dying cells)
 
 ---
 
-## 💡 Biological Conclusions
-1. **15 distinct cell types** successfully identified by clustering
-2. **Perfect separation** — each cluster = exactly one cell type
-3. **UMAP shows** similar cells cluster together (brain vs blood vs liver)
-4. **Same pipeline** works on real Cao-2020 (needs server for 19GB file)
-5. **Foundation** for scGLUE and HGT model analysis!
+## 🔗 Connection to Real Project
+
+```
+This PBMC data → scGLUE tool
+scGLUE connects RNA + ATAC data
+Using graph neural network!
+
+Same approach as professor's HGT model!
+```
+
+---
+
+## 💡 Key Findings
+- 19 distinct immune cell types identified
+- CD14 Monocytes are most abundant (26%)
+- T cells form largest group overall
+- HSPC stem cells rare but important (17 cells)
+- Pipeline ready for scGLUE multi-omics analysis
