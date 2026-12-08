@@ -1,4 +1,4 @@
-# Task 6 — Single Cell Analysis (Scanpy + AnnData)
+# Single Cell Analysis
 
 > Understand NGS technology, h5ad format, and run single cell analysis on real PBMC data
 
@@ -47,8 +47,6 @@ Human blood → 10X Multiome chip
            → Illumina reads RNA + ATAC
            → Cell Ranger software processes
            → h5ad file created
-           → YOU analyzed with Scanpy! ✅
-```
 
 ---
 
@@ -56,7 +54,7 @@ Human blood → 10X Multiome chip
 
 ---
 
-## 🧬 What is This Task?
+## 🧬 What is Single cell analysis?
 
 Single cell analysis measures gene activity in each cell individually.
 We used real human blood (PBMC) data from 10x Multiome platform.
@@ -122,22 +120,3 @@ adata.uns  = extra info (pca, neighbors, umap settings)
 **Right:** Red = high mitochondrial % (dying cells)
 
 ---
-
-## 🔗 Connection to Real Project
-
-```
-This PBMC data → scGLUE tool
-scGLUE connects RNA + ATAC data
-Using graph neural network!
-
-Same approach as professor's HGT model!
-```
-
----
-
-## 💡 Key Findings
-- 19 distinct immune cell types identified
-- CD14 Monocytes are most abundant (26%)
-- T cells form largest group overall
-- HSPC stem cells rare but important (17 cells)
-- Pipeline ready for scGLUE multi-omics analysis
