@@ -1,5 +1,57 @@
 # Task 6 — Single Cell Analysis (Scanpy + AnnData)
 
+> Understand NGS technology, h5ad format, and run single cell analysis on real PBMC data
+
+---
+
+## 🔬 Background Technology
+
+### Illumina Sequencing (NGS)
+```
+DNA/RNA → cut into small pieces (150 letters each)
+       → millions read simultaneously by machine
+       → colored light flashes for each letter:
+          A=green, T=red, G=blue, C=yellow
+       → computer converts colors to sequence
+Result: millions of short DNA/RNA reads (FASTQ file)
+```
+
+### 10X Genomics Single Cell Technology
+```
+Problem: Normal sequencing mixes all cells together
+         Cannot tell which RNA came from which cell!
+
+Solution: 10X uses tiny oil DROPLETS
+Each droplet contains:
+→ ONE cell
+→ ONE bead with unique BARCODE (ID label)
+
+Cell breaks open inside droplet
+RNA sticks to barcode
+Illumina reads all RNA
+Computer uses barcodes to separate cells!
+```
+
+### 10X Multiome (Your Data!)
+| Feature | Details |
+|---|---|
+| Measures | RNA + ATAC in SAME cell |
+| RNA | Which genes are active |
+| ATAC | Which DNA regions are open |
+| Result | Complete picture of each cell |
+
+### Complete Data Journey:
+```
+Human blood → 10X Multiome chip
+           → Each cell gets unique barcode
+           → Illumina reads RNA + ATAC
+           → Cell Ranger software processes
+           → h5ad file created
+           → YOU analyzed with Scanpy! ✅
+```
+
+---
+
 > Understand h5ad format and run single cell analysis on real PBMC data
 
 ---
