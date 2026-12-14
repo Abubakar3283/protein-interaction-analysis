@@ -1,4 +1,4 @@
-# Task 6 — Single Cell Analysis
+# Single Cell Analysis
 
 > Understand NGS technology, h5ad format, and analyze real PBMC data
 
@@ -120,11 +120,3 @@ adata.uns  = extra info (pca, neighbors, umap settings)
 - Pipeline ready for scGLUE multi-omics analysis
 
 ---
-
-## 🔗 Connection to Real Project
-
-```
-This PBMC data → scGLUE (connects RNA + ATAC)
-             → HGT model (professor's research)
-             → Predict which TF regulates which gene!
-```
