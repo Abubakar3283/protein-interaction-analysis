@@ -141,45 +141,6 @@ Same approach as professor's HGT model!
 - T cells form largest group overall
 - HSPC stem cells rare but important (17 cells)
 - Pipeline ready for scGLUE multi-omics analysis
----
-
-## 🧪 CRISPRa Dataset Analysis (Norman 2019)
-
-### What is CRISPRa?
-- **CRISPRi** = turns gene OFF (silencing)
-- **CRISPRa** = turns gene ON (activation)
-- Norman 2019 uses **CRISPRa** to activate genes
-- Goal: What happens to cell when gene X is activated?
-
-### Dataset:
-| Parameter | Value |
-|---|---|
-| Source | HuggingFace (Angione-Lab/scFATE-datasets) |
-| Cells | 108,497 human K562 cells |
-| Genes | 5,397 genes |
-| Perturbations | 241 unique (single + combo) |
-
-### Perturbation Types:
-| Type | Example | Cells |
-|---|---|---|
-| Control | NegCtrl0 | 8,907 |
-| Single gene | KLF1, BAK1 | 66,409 |
-| Combo (2 genes) | KLF1+MAP2K6 | 42,088 |
-
-### Pipeline:
-| Step | Result |
-|---|---|
-| Load h5ad | 108,497 x 5,397 matrix |
-| Normalize + Log | Each cell = 10,000 counts |
-| PCA (30) | Reduce dimensions |
-| Neighbors + UMAP | 2D visualization |
-
-### UMAP:
-![CRISPR UMAP](results/crispr/umap_crispr.png)
-
-- **Left:** Green = Control, Red = Perturbed cells
-- **Right:** Each color = different gene activated
-- Different perturbations move cells to different UMAP regions
 
 ---
 
@@ -214,50 +175,9 @@ Same approach as professor's HGT model!
 | PCA (30) | Reduce dimensions |
 | Neighbors + UMAP | 2D visualization |
 
-### UMAP:
+### UMAP Visualization:
 ![CRISPR UMAP](results/crispr/umap_crispr.png)
 
 - **Left:** Green = Control, Red = Perturbed cells
 - **Right:** Each color = different gene activated
 - Different perturbations move cells to different UMAP regions
-
----
-
-## 🧪 CRISPRa Dataset Analysis (Norman 2019)
-
-### What is CRISPRa?
-- **CRISPRi** = turns gene OFF (silencing)
-- **CRISPRa** = turns gene ON (activation)
-- Norman 2019 uses **CRISPRa** to activate genes
-- Goal: What happens to cell when gene X is activated?
-
-### Dataset:
-| Parameter | Value |
-|---|---|
-| Source | HuggingFace (Angione-Lab/scFATE-datasets) |
-| Cells | 108,497 human K562 cells |
-| Genes | 5,397 genes |
-| Perturbations | 241 unique (single + combo) |
-
-### Perturbation Types:
-| Type | Example | Cells |
-|---|---|---|
-| Control | NegCtrl0 | 8,907 |
-| Single gene | KLF1, BAK1 | 66,409 |
-| Combo (2 genes) | KLF1+MAP2K6 | 42,088 |
-
-### Pipeline:
-| Step | Result |
-|---|---|
-| Load h5ad | 108,497 x 5,397 matrix |
-| Normalize + Log | Each cell = 10,000 counts |
-| PCA (30) | Reduce dimensions |
-| Neighbors + UMAP | 2D visualization |
-
-### UMAP:
-![CRISPR UMAP](results/crispr/umap_crispr.png)
-
-- **Left:** Green = Control, Red = Perturbed cells
-- **Right:** Each color = different gene activated
-- Different perturbations move cells to different UMAP regions
-
