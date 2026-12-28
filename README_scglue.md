@@ -123,24 +123,9 @@ adata.uns  = extra info (pca, neighbors, umap settings)
 
 ---
 
-## 🔗 Connection to Real Project
-
-```
-This PBMC data → scGLUE tool
-scGLUE connects RNA + ATAC data
-Using graph neural network!
-
-Same approach as professor's HGT model!
-```
 
 ---
 
-## 💡 Key Findings
-- 19 distinct immune cell types identified
-- CD14 Monocytes are most abundant (26%)
-- T cells form largest group overall
-- HSPC stem cells rare but important (17 cells)
-- Pipeline ready for scGLUE multi-omics analysis
 
 ---
 
